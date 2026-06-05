@@ -1,0 +1,290 @@
+@import url('https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600&family=Playfair+Display:ital,wght@0,500;0,600;0,700;1,500&display=swap');
+
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+:root {
+  /* Aesthetic Soft Palette */
+  --bg: #FDFBF7;
+  --card: rgba(255, 255, 255, 0.7);
+  --border: #EBE5DF;
+  --text: #2D2B2A;
+  --soft: #8A8580;
+  --accent: #E3A8A8; /* Soft Rose */
+  --accent-2: #F4D3A1; /* Soft Yellow */
+  --btn-bg: #2D2B2A;
+  --btn-text: #FDFBF7;
+}
+
+body {
+  background: var(--bg);
+  color: var(--text);
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  overflow-x: hidden;
+  position: relative;
+}
+
+/* AESTHETIC BACKGROUND ORBS */
+body::before {
+  content: "";
+  position: absolute;
+  width: 60vw;
+  height: 60vw;
+  background: radial-gradient(circle, var(--accent) 0%, transparent 70%);
+  top: -20vh;
+  left: -10vw;
+  opacity: 0.15;
+  filter: blur(80px);
+  z-index: -1;
+  animation: float 12s ease-in-out infinite;
+}
+
+body::after {
+  content: "";
+  position: absolute;
+  width: 50vw;
+  height: 50vw;
+  background: radial-gradient(circle, var(--accent-2) 0%, transparent 70%);
+  bottom: -10vh;
+  right: -5vw;
+  opacity: 0.2;
+  filter: blur(80px);
+  z-index: -1;
+  animation: float 15s ease-in-out infinite reverse;
+}
+
+@keyframes float {
+  0%, 100% { transform: translateY(0) scale(1); }
+  50% { transform: translateY(-30px) scale(1.05); }
+}
+
+/* SCROLLBAR ESTETIK */
+::-webkit-scrollbar {
+  width: 8px;
+}
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+::-webkit-scrollbar-thumb {
+  background: #D5CFC8;
+  border-radius: 10px;
+}
+
+/* HOME CONTAINER */
+.home {
+  width: 100%;
+  min-height: 100vh;
+  padding: 60px 24px 120px;
+  position: relative;
+  z-index: 1;
+}
+
+/* HERO SECTION */
+.hero {
+  text-align: center;
+  margin-bottom: 60px;
+}
+
+.hero-label {
+  display: inline-block;
+  padding: 8px 20px;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.8);
+  border: 1px solid var(--border);
+  color: var(--accent);
+  letter-spacing: 3px;
+  font-size: 11px;
+  font-weight: 600;
+  text-transform: uppercase;
+  margin-bottom: 20px;
+  box-shadow: 0 4px 15px rgba(0,0,0,0.02);
+}
+
+.hero h1 {
+  font-size: 80px;
+  line-height: 1.1;
+  font-family: 'Playfair Display', serif;
+  font-weight: 600;
+  color: var(--text);
+  margin-bottom: 16px;
+  letter-spacing: -1px;
+}
+
+.hero h1 i {
+  color: var(--accent);
+}
+
+.hero-desc {
+  color: var(--soft);
+  font-size: 16px;
+  font-weight: 400;
+  max-width: 400px;
+  margin: 0 auto;
+}
+
+/* CAMERA SECTION (Mesin Photobooth) */
+.camera-section {
+  max-width: 600px;
+  margin: auto;
+  position: relative;
+  background: rgba(255, 255, 255, 0.4);
+  border: 1px solid #FFFFFF;
+  border-radius: 40px;
+  padding: 24px;
+  backdrop-filter: blur(20px);
+  box-shadow: 
+    0 30px 60px rgba(0,0,0,0.04),
+    inset 0 0 0 1px rgba(255,255,255,0.8);
+}
+
+.camera-top-bar {
+  width: 60px;
+  height: 6px;
+  background: var(--border);
+  border-radius: 999px;
+  margin: 0 auto 20px;
+}
+
+/* LAYAR CAMERA (Sudah tersinkronisasi presisi) */
+.camera-screen {
+  position: relative;
+  overflow: hidden;
+  border-radius: 28px;
+  background: #EBE5DF;
+  width: 100%;
+  margin: auto;
+  aspect-ratio: 2 / 3; /* FIXED: Mencegah celah hitam */
+  box-shadow: 0 15px 35px rgba(0,0,0,0.08);
+}
+
+/* WEBCAM PREVIEW (Dalam Layar) */
+.webcam {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  /* Filter ala kamera analog/korean cam */
+  filter: brightness(1.05) contrast(0.95) saturate(1.1); 
+}
+
+/* SLOT FOTO */
+.preview-slot {
+  position: absolute;
+  overflow: hidden;
+  border-radius: 12px;
+  z-index: 2;
+  background: #F0F0F0;
+  box-shadow: inset 0 2px 10px rgba(0,0,0,0.05);
+}
+
+.webcam-preview,
+.slot-image {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+}
+
+/* FRAME TEMPLATE */
+.frame-overlay {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  object-fit: cover; /* FIXED: Memenuhi layar */
+  pointer-events: none;
+  z-index: 5;
+}
+
+/* FLASH EFFECT */
+.flash {
+  position: absolute;
+  inset: 0;
+  background: white;
+  z-index: 20;
+  animation: flashAnim 0.3s ease-out forwards;
+}
+
+@keyframes flashAnim {
+  0% { opacity: 1; }
+  100% { opacity: 0; }
+}
+
+/* COUNTDOWN ESTETIK */
+.countdown-overlay {
+  position: absolute;
+  inset: 0;
+  background: rgba(255, 255, 255, 0.4);
+  backdrop-filter: blur(8px);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  z-index: 15;
+}
+
+.countdown-number {
+  font-size: 160px;
+  font-family: 'Playfair Display', serif;
+  font-style: italic;
+  font-weight: 700;
+  color: var(--accent);
+  text-shadow: 4px 4px 20px rgba(227, 168, 168, 0.4);
+  animation: pop 1s cubic-bezier(0.175, 0.885, 0.32, 1.275) infinite;
+}
+
+@keyframes pop {
+  0% { transform: scale(0.8); opacity: 0; }
+  50% { transform: scale(1.1); opacity: 1; }
+  100% { transform: scale(1); opacity: 0; }
+}
+
+/* TOMBOL CAPTURE */
+.camera-bottom {
+  display: flex;
+  justify-content: center;
+  margin-top: 24px;
+}
+
+.capture-button {
+  border: none;
+  background: var(--btn-bg);
+  color: var(--btn-text);
+  padding: 16px 36px;
+  border-radius: 999px;
+  font-size: 15px;
+  font-family: 'Plus Jakarta Sans', sans-serif;
+  font-weight: 600;
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  cursor: pointer;
+  transition: all 0.3s ease;
+  box-shadow: 0 10px 25px rgba(45, 43, 42, 0.2);
+}
+
+.capture-button:hover:not(:disabled) {
+  transform: translateY(-4px) scale(1.02);
+  box-shadow: 0 15px 35px rgba(45, 43, 42, 0.3);
+}
+
+.capture-button:active:not(:disabled) {
+  transform: translateY(0) scale(0.98);
+}
+
+.capture-button:disabled {
+  background: #D5CFC8;
+  color: #FFFFFF;
+  cursor: not-allowed;
+  box-shadow: none;
+}
+
+/* RESPONSIVE MOBILE */
+@media (max-width: 768px) {
+  .hero h1 { font-size: 56px; }
+  .camera-section { padding: 16px; border-radius: 32px; }
+  .camera-screen { border-radius: 20px; }
+  .countdown-number { font-size: 120px; }
+}
